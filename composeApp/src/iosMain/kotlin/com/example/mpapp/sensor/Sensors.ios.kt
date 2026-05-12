@@ -1,4 +1,4 @@
-package com.example.mpapp
+package com.example.mpapp.sensor
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

@@ -1,11 +1,10 @@
-package com.example.mpapp
+package com.example.mpapp.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-
-data class Kat(val id: String, val imageUrl: String)
+import com.example.mpapp.data.Kat
 
 class HistoryViewModel : ViewModel() {
     private val settings = Settings()

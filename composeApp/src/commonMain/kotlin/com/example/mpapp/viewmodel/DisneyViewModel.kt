@@ -1,4 +1,4 @@
-package com.example.mpapp
+package com.example.mpapp.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,20 +10,9 @@ import io.ktor.serialization.kotlinx.json.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-
-@Serializable
-data class DisneyCharacter(
-    val _id: Int,
-    val name: String,
-    val imageUrl: String? = null
-)
-
-@Serializable
-data class DisneyResponse(
-    val data: List<DisneyCharacter>
-)
+import com.example.mpapp.data.DisneyCharacter
+import com.example.mpapp.data.DisneyResponse
 
 data class QuizState(
     val character: DisneyCharacter,

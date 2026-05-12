@@ -1,4 +1,4 @@
-package com.example.mpapp
+package com.example.mpapp.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.*
@@ -16,6 +16,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
+import com.example.mpapp.viewmodel.DisneyViewModel
+import com.example.mpapp.viewmodel.DisneyUiState
+import com.example.mpapp.viewmodel.QuizState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

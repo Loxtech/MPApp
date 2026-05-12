@@ -1,4 +1,4 @@
-package com.example.mpapp
+package com.example.mpapp.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -15,6 +15,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
+import com.example.mpapp.viewmodel.CatViewModel
+import com.example.mpapp.viewmodel.CatUiState
+import com.example.mpapp.sensor.rememberShakeDetector
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

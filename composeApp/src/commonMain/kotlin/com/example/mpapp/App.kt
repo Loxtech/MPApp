@@ -12,14 +12,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.mpapp.ui.CatScreen
+import com.example.mpapp.ui.DisneyScreen
+import com.example.mpapp.ui.HistoryScreen
 
 @Composable
 @Preview
 fun App() {
+    // Definerer appens farvetema
     val spicedColorScheme = lightColorScheme(
         primary = Color(0xFFFF5722), // Deep Orange
         secondary = Color(0xFF009688), // Teal
-        background = Color(0xFFF5F5F5), // Background
+        background = Color(0xFFF5F5F5),
         onPrimary = Color.White,
         onSecondary = Color.White,
         onBackground = Color.Black,
@@ -32,8 +36,11 @@ fun App() {
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
+            // Håndterer navigationens tilstand.
+            // rememberSaveable sikrer, at vi bliver på samme skærm ved rotation (tilt).
             var currentScreen by rememberSaveable { mutableStateOf(Screen.Main) }
 
+            // Navigation logik: Viser den korrekte skærm baseret på tilstanden
             when (currentScreen) {
                 Screen.Main -> MainMenuScreen(
                     onNavigateToCat = { currentScreen = Screen.Cat },
@@ -43,12 +50,13 @@ fun App() {
                 Screen.Cat -> CatScreen(onBack = { currentScreen = Screen.Main })
                 Screen.History -> HistoryScreen(onBack = { currentScreen = Screen.Main })
                 Screen.Disney -> DisneyScreen(onBack = { currentScreen = Screen.Main })
-                else -> MainMenuScreen({}, {}, {}) // Fallback
+                else -> MainMenuScreen({}, {}, {})
             }
         }
     }
 }
 
+// Definition af de forskellige skærme i appen
 enum class Screen {
     Main, Cat, History, Disney
 }
@@ -59,6 +67,7 @@ fun MainMenuScreen(
     onNavigateToHistory: () -> Unit,
     onNavigateToDisney: () -> Unit
 ) {
+    // BoxWithConstraints giver os adgang til skærmstørrelsen, så vi kan lave adaptivt layout
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -66,6 +75,7 @@ fun MainMenuScreen(
     ) {
         val isPortrait = maxWidth < maxHeight
 
+        // Vælger layout baseret på om telefonen er i højformat eller bredformat
         if (isPortrait) {
             PortraitLayout(onNavigateToCat, onNavigateToHistory, onNavigateToDisney)
         } else {
@@ -157,6 +167,7 @@ fun MenuButtons(
         MainMenuButton("Se katte", onClick = onNavigateToCat)
         MainMenuButton("Tidligere katte", onClick = onNavigateToHistory)
         MainMenuButton("Disney Quiz", onClick = onNavigateToDisney)
+        // Knappen der lukker appen via platform-specifik kode
         MainMenuButton("Afslut", onClick = { exitApp() }, isSecondary = true)
     }
 }
